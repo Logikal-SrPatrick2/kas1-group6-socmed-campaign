@@ -556,7 +556,7 @@ function showAnnotation(sec) {
     annotationBox.hidden = true;
     return;
   }
-  annotationLabel.textContent = "ANNOTATION " + String(sec.no).padStart(2, "0");
+  annotationLabel.textContent = "ANNOTATION" // + String(sec.no).padStart(2, "0");
   annotationText.innerHTML = "";
   sec.note.forEach((para) => {
     const p = document.createElement("p");
@@ -650,15 +650,65 @@ repeatBtn.addEventListener("click", () => {
   repeatBtn.setAttribute("aria-pressed", audio.loop);
 });
 
+// ---------- volume ----------
+const volWrap = document.querySelector(".vol");
+const btnVolume = document.getElementById("btnVolume");
+const volSlider = document.getElementById("volSlider");
+const volWaves = document.getElementById("volWaves");
+
+// iPhones/iPads ignore audio.volume (it stays at 1), so hide the control there
+const probe = new Audio();
+probe.volume = 0.5;
+if (probe.volume !== 0.5) volWrap.hidden = true;
+
+function applyVolume(v) {
+  audio.volume = v;
+  volSlider.value = Math.round(v * 100);
+  volWaves.style.display = v === 0 ? "none" : "";
+  btnVolume.setAttribute("aria-label", v === 0 ? "Volume (muted)" : "Volume");
+}
+
+// next/prev reload the page, so remember the volume for this tab
+let savedVol = 1;
+try {
+  const s = parseFloat(sessionStorage.getItem("volume"));
+  if (s >= 0 && s <= 1) savedVol = s;
+} catch (e) {}
+applyVolume(savedVol);
+
+function setVolumeOpen(open) {
+  volSlider.hidden = !open;
+  btnVolume.setAttribute("aria-expanded", String(open));
+}
+btnVolume.addEventListener("click", () => setVolumeOpen(volSlider.hidden));
+volSlider.addEventListener("input", () => {
+  const v = volSlider.value / 100;
+  applyVolume(v);
+  try { sessionStorage.setItem("volume", String(v)); } catch (e) {}
+});
+document.addEventListener("click", (e) => {
+  if (!volSlider.hidden && !e.target.closest(".vol")) setVolumeOpen(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !volSlider.hidden) setVolumeOpen(false);
+});
+
 // ---------- lyrics panel ----------
 const lyricsBtn = document.getElementById("lyricsBtn");
 const lyricsPanel = document.getElementById("lyricsPanel");
 const playerLayout = document.getElementById("playerLayout");
+const phoneLayout = window.matchMedia("(max-width: 800px)");
 
 lyricsBtn.addEventListener("click", () => {
   const open = lyricsPanel.hidden;
   lyricsPanel.hidden = !open;
   playerLayout.classList.toggle("show-lyrics", open);
   lyricsBtn.setAttribute("aria-expanded", String(open));
-  if (open) updateSync(audio.currentTime, true);
+  if (open) {
+    updateSync(audio.currentTime, true);
+    // on phones the panel opens below the player, so scroll it into view
+    if (phoneLayout.matches) {
+      lyricsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
 });

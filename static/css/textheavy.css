@@ -299,3 +299,54 @@ main{
   .member-body{flex:1;min-width:0;padding:.8rem 1rem 1rem}
   .member h3{font-size:1.6rem}
 }
+
+#opposing-songs h3 {
+  clear: both;
+}
+
+/* ================= MOBILE FIXES (phones) ================= */
+@media (max-width:700px){
+
+  /* header: no search bar on these pages, so keep logo + links on one row */
+  header.bar{flex-wrap:nowrap;gap:1rem;padding:.6rem 1rem}
+  .logo img{height:38px}
+  nav{order:0;flex:1;gap:.25rem}
+  nav a{font-size:.85rem;padding:.6rem .4rem}
+
+  /* album covers: small, beside the text, instead of full width */
+  .prose figure.cover{float:right;width:34%;max-width:140px;margin:.2rem 0 .8rem 1rem}
+  .prose h3{clear:both}
+
+  /* slightly smaller text so it fits a narrow screen */
+  .prose{font-size:1rem;line-height:1.7}
+  .prose h2{font-size:1.8rem}
+  .prose .lead{font-size:1.15rem}
+  .prose blockquote{padding:1rem 1.1rem;font-size:1.1rem}
+
+  /* claims table: stack each row as a card instead of scrolling sideways */
+  #claims .table-wrap{border:0;overflow:visible}
+  #claims table{min-width:0}
+  #claims table,
+  #claims tbody,
+  #claims tr,
+  #claims td{display:block;width:100%}
+  #claims thead{display:none}
+  #claims tr,
+  #claims tbody tr:nth-child(even){
+    margin-bottom:1rem;
+    border:1px solid rgba(0,217,160,.4);
+    background:rgba(255,255,255,.03);
+  }
+  #claims td{padding:.8rem 1rem;border-top:0}
+  #claims td::before{
+    display:block;margin-bottom:.35rem;
+    font-family:var(--font-title);font-size:1.15rem;letter-spacing:.08em;
+  }
+  #claims td:nth-child(1){font-weight:800;color:#fff;border-bottom:1px solid rgba(0,217,160,.25)}
+  #claims td:nth-child(1)::before{content:"CLAIM";color:var(--red-bright)}
+  #claims td:nth-child(2)::before{content:"COUNTEREVIDENCE";color:var(--teal)}
+  #claims td p + p{margin-top:.5rem}
+
+  /* bottom buttons: full width, easy to tap */
+  .cta .btn{flex:1 1 100%;text-align:center}
+}

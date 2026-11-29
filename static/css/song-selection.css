@@ -113,11 +113,37 @@ h1{
 @keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 @media (max-width:700px){
-  nav{display:none}
-  .search{width:auto;flex:1}
-  .carousel{--card:58vw}
+  header.bar{gap:1rem;padding:.6rem 1rem}
+  .logo img{height:38px}
+  nav{gap:.25rem}
+  nav a{font-size:.85rem;padding:.6rem .4rem}
+
+  main{flex:1 0 auto;min-height:0;padding:1.5rem 0 3rem}
+  h1{padding:0 1rem}
+
+  .carousel{
+    --card:min(58vw,50dvh);
+    flex:none;
+    margin-top:2rem;
+    margin-bottom:2.5rem;
+    touch-action:pan-y;
+  }
+  .card.is-active .cover{box-shadow:0 0 30px 6px rgba(255,255,255,.28)}
+
   .arrow{width:44px;height:44px}
-  .arrow.prev{left:.5rem}.arrow.next{right:.5rem}
+  .arrow svg{width:22px;height:22px}
+  .arrow.prev{left:.5rem}
+  .arrow.next{right:.5rem}
+
+  .info{flex:none;padding:0 1rem;min-height:9rem}
+  .info h2{font-size:2rem;overflow-wrap:anywhere}
+  .info p{font-size:1rem}
+  .info::after{          /* small hint, since the side covers are off-screen on phones */
+    content:"Tap the cover to listen";
+    display:block;margin-top:1rem;
+    font-family:var(--font-display);font-size:.8rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--teal);
+  }
 }
 @media (prefers-reduced-motion:reduce){
   .card{transition:none}.info.swap{animation:none}

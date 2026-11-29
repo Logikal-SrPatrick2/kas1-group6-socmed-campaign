@@ -817,3 +817,98 @@ button.tile{
   .lyrics-head h2{font-size:2.2rem}
   .lyrics-text{font-size:1.05rem}
 }
+
+/* ================= MOBILE (phones) ================= */
+@media (max-width:700px){
+  :root{--grid-size:32px}
+
+  /* header */
+  header.bar{gap:1rem;padding:.6rem 1rem}
+  .logo img{height:38px}
+  nav{gap:.5rem}
+  nav a{font-size:.85rem;padding:.4rem .25rem}
+
+  main{min-height:0;padding:.75rem .75rem 2rem}
+
+  /* one grid for the page; display:contents lets us reorder the pieces */
+  .hero{
+    container-type:inline-size;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    gap:1rem .75rem;
+    margin-top:.75rem;
+    align-items:stretch;
+  }
+  .left,.panel,.top{display:contents}
+
+  /* 1. title + "are you educated" side by side */
+  .intro{order:1}
+  .educated{order:2;position:relative;display:block}
+  .hero .educated img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+
+  /* 2. subtitle */
+  .subtitle{
+    order:3;grid-column:1 / -1;
+    margin:0;
+    font-size:6.4cqw;
+    text-align:center;
+    text-align-last:center;
+    letter-spacing:.06em;
+  }
+
+  /* 3. player */
+  .recent{order:4;grid-column:1 / -1;margin-top:0}
+
+  /* 4. listen now / song list */
+  .actions{order:5;grid-column:1 / -1;margin-top:0}
+
+  /* 5. disc / queue / lyrics tiles */
+  .tiles{
+    order:6;grid-column:1 / -1;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:none;
+    gap:.6rem;
+  }
+  .tiles .tile{aspect-ratio:1.3 / 1;height:auto;align-self:start}
+  /* the lyrics image is scaled up on desktop; tone it down so it stays in its box */
+  .tile:nth-child(3) img{transform:translate(0,2%) scale(1.8)}
+  .tile:nth-child(3):hover img,
+  .tile:nth-child(3):focus-visible img{transform:translate(0,2%) scale(1.8)}
+
+  /* 6. facts */
+  .facts{order:7;grid-column:1 / -1;margin-top:0;flex:none}
+  .facts-body{
+    position:relative;inset:auto;
+    padding:1rem 1.1rem 1.1rem;
+    gap:.7rem;
+    justify-content:flex-start;
+  }
+  .facts-text{font-size:.9rem;line-height:1.45}
+  .facts-more{font-size:.85rem;text-underline-offset:3px}
+  /* want a shorter box? uncomment to hide the intro sentence:
+  .facts-text:not(#factText){display:none} */
+
+  /* 7. share */
+  .share{order:8;grid-column:1 / -1;margin-top:0}
+  .share-input{font-size:16px}  /* 16px stops iPhones zooming in on tap */
+  .share-send{width:max(8.4cqw,32px);height:max(8.4cqw,32px)}
+
+  /* player internals: keep text readable and buttons tappable */
+  .song{font-size:max(3cqw,12px)}
+  .artist{font-size:max(2.1cqw,10px)}
+  .ctl{width:max(3.6cqw,24px);height:max(3.6cqw,24px)}
+  .ctl.play{width:max(8.8cqw,36px);height:max(8.8cqw,36px)}
+  .vol{width:max(3.6cqw,24px);height:max(3.6cqw,24px)}
+  .vol-slider{width:max(18cqw,120px);bottom:calc(100% + 8px);padding:6px 10px}
+  .progress{height:3px;touch-action:pan-y}
+  .progress::before{top:-14px;bottom:-14px}   /* bigger finger target */
+  .knob{width:max(2.2cqw,12px);height:max(2.2cqw,12px)}
+
+  /* pop-ups: dvh so the mobile browser bar doesn't cut them off */
+  .songlist{max-height:84dvh}
+  .lyrics-dialog{height:min(625px,84dvh)}
+}
