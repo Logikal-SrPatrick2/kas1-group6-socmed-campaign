@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DATIPHAPON | Comments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;800&family=Bebas+Neue&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./static/css/textheavy.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="./home.html" aria-label="Home"><img src="./static/img/Project_Logo.png" alt="Project logo"></a>
+  <nav aria-label="Main">
+    <a href="about-us.html">ABOUT US</a><a href="facts.html">FACTS</a><a href="comments.html">COMMENTS</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page">
+
+    <header class="page-hero">
+      <img src="./static/img/HOME/Marcos-HOME.png" alt="">
+      <div class="page-hero-text">
+        <p class="kicker">Historical distortion in music</p>
+        <h1>Comments</h1>
+      </div>
+    </header>
+
+    <div class="content panel">
+      <div class="comment-toolbar">
+        <p class="comment-count" id="commentCount"></p>
+        <div class="sort" role="group" aria-label="Sort comments">
+          <button type="button" data-sort="top" aria-pressed="true">Top</button>
+          <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+          <button type="button" data-sort="old" aria-pressed="false">Oldest</button>
+        </div>
+      </div>
+      <p class="comment-note">Comments are anonymous. Each one shows the date, the device used, and an approximate city.</p>
+      <div class="comment-list" id="commentList" aria-live="polite"></div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="./home.html#share">Comment your thoughts</a>
+      <a class="btn dark" href="./song-selection.html">Listen now</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="bar">
+  <img class="footer-logo" src="./static/img/Project_Logo.png" alt="">
+  <div>DATIPHAPON | Tindig ng Himig</div>
+  <small>&copy; 2026 kasgrp6. All rights reserved.</small>
+</footer>
+
+<script src="./static/js/config.js"></script>
+<script src="./static/js/comments-api.js"></script>
+<script src="./static/js/comments.js"></script>
+</body>
+</html>

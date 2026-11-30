@@ -350,3 +350,85 @@ main{
   /* bottom buttons: full width, easy to tap */
   .cta .btn{flex:1 1 100%;text-align:center}
 }
+
+/* ================= COMMENTS PAGE ================= */
+.comment-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.comment-count{font-family:var(--font-display);font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.comment-note{margin-bottom:1.25rem;font-size:.85rem;color:var(--mist)}
+.sort{display:flex;flex-wrap:wrap;gap:.5rem}
+.sort button{
+  padding:.45rem 1rem;border:2px solid var(--slate);border-radius:999px;background:none;color:#fff;
+  font:800 .8rem var(--font-ui);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.sort button:hover,.sort button:focus-visible{color:var(--teal);border-color:var(--teal);outline:none}
+.sort button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#000}
+
+.comment-list{display:grid;gap:1rem}
+.comment{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  padding:1rem 1.2rem;
+  background:linear-gradient(160deg,rgba(166,32,35,.35),rgba(0,0,0,.9) 70%);
+  border:1px solid rgba(255,16,24,.45);
+}
+.comment-body{flex:1;min-width:0}
+.comment-text{font-size:1.05rem;line-height:1.6;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.comment-meta{margin-top:.5rem;font-family:var(--font-display);font-size:.8rem;line-height:1.4;color:var(--mist)}
+.comment-empty{padding:2rem 1rem;text-align:center;color:var(--mist)}
+
+.heart{
+  flex:none;display:grid;justify-items:center;gap:.15rem;min-width:52px;padding:.5rem .6rem;
+  background:none;border:2px solid rgba(255,255,255,.35);border-radius:12px;color:#fff;
+  font:800 .85rem var(--font-ui);cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.heart:hover,.heart:focus-visible{border-color:var(--teal);outline:none}
+.heart[aria-pressed="true"]{color:var(--red-bright);border-color:var(--red-bright)}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+.heart:disabled{opacity:.6;cursor:default}
+
+@media (max-width:700px){
+  .comment{padding:.9rem 1rem}
+}
+
+/* ================= COMMENTS PAGE ================= */
+.comment-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.comment-count{font-family:var(--font-display);font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.comment-note{margin-bottom:1.25rem;font-size:.85rem;color:var(--mist)}
+.sort{display:flex;flex-wrap:wrap;gap:.5rem}
+.sort button{
+  padding:.45rem 1rem;border:2px solid var(--slate);border-radius:999px;background:none;color:#fff;
+  font:800 .8rem var(--font-ui);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.sort button:hover,.sort button:focus-visible{color:var(--teal);border-color:var(--teal);outline:none}
+.sort button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#000}
+
+.comment-list{display:grid;gap:1rem}
+.comment{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  padding:1rem 1.2rem;
+  background:linear-gradient(160deg,rgba(166,32,35,.35),rgba(0,0,0,.9) 70%);
+  border:1px solid rgba(255,16,24,.45);
+}
+.comment-body{flex:1;min-width:0}
+.comment-text{font-size:1.05rem;line-height:1.6;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.comment-meta{margin-top:.5rem;font-family:var(--font-display);font-size:.8rem;line-height:1.4;color:var(--mist)}
+.comment-empty{padding:2rem 1rem;text-align:center;color:var(--mist)}
+
+.heart{
+  flex:none;display:grid;justify-items:center;gap:.15rem;min-width:52px;padding:.5rem .6rem;
+  background:none;border:2px solid rgba(255,255,255,.35);border-radius:12px;color:#fff;
+  font:800 .85rem var(--font-ui);cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.heart:hover,.heart:focus-visible{border-color:var(--teal);outline:none}
+.heart[aria-pressed="true"]{color:var(--red-bright);border-color:var(--red-bright)}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+.heart:disabled{opacity:.6;cursor:default}
+
+@media (max-width:700px){
+  .comment{padding:.9rem 1rem}
+}

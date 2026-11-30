@@ -912,3 +912,9 @@ button.tile{
   .songlist{max-height:84dvh}
   .lyrics-dialog{height:min(625px,84dvh)}
 }
+
+.share-status{margin-top:.6rem;font-size:.9rem;line-height:1.4;color:var(--mist)}
+.share-status a{color:var(--teal);font-weight:800}
+@media (max-width:700px){
+  .share-status{order:9;grid-column:1 / -1;margin:-.4rem 0 0}
+}

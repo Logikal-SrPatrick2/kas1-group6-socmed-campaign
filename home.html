@@ -14,7 +14,7 @@
 <header class="bar">
   <a class="logo" href="./home.html" aria-label="Home"><img src="./static/img/Project_Logo.png" alt="Project logo"></a>
   <nav aria-label="Main">
-    <a href="about-us.html">ABOUT US</a><a href="facts.html">FACTS</a>
+    <a href="about-us.html">ABOUT US</a><a href="facts.html">FACTS</a><a href="comments.html">COMMENTS</a>
   </nav>
 </header>
 
@@ -115,15 +115,16 @@
           <button type="button" id="openSongList" aria-haspopup="dialog"><img src="./static/img/HOME/SongList-HOME.png" alt="Song list"></button>
         </div>
 
-        <section class="share" aria-label="Share your favorite song">
+        <section class="share" id="share" aria-label="Comment your thoughts">
           <img class="share-bg" src="./static/img/HOME/Share-HOME.png" alt="">
           <form class="share-form" id="shareForm">
-            <input class="share-input" id="shareInput" type="text" aria-label="Share your favorite song from Martial Law" autocomplete="off">
-            <button class="share-send" type="submit" aria-label="Send">
+            <input class="share-input" id="shareInput" type="text" maxlength="280" placeholder="Comment your thoughts" aria-label="Comment your thoughts" autocomplete="off">
+            <button class="share-send" type="submit" aria-label="Post comment">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.2 2.7 10.6c-.8.3-.8 1.4 0 1.7l4.6 1.7 1.8 5.5c.2.6 1 .8 1.5.3l2.5-2.4 4.5 3.3c.6.4 1.4.1 1.5-.6L22.7 4.4c.2-.8-.5-1.5-1.2-1.2ZM9 13.2l8.6-5.6-6.7 7.3-.3 3.2L9 13.2Z"/></svg>
             </button>
           </form>
         </section>
+        <p class="share-status"><span id="shareStatus" role="status"></span> <a href="./comments.html">Read all comments →</a></p>
 
       </div>
     </section>
@@ -182,6 +183,8 @@
   <small>&copy; 2026 kasgrp6. All rights reserved.</small>
 </footer>
 
+<script src="./static/js/config.js"></script>
+<script src="./static/js/comments-api.js"></script>
 <script>
 const COVER_DIR = "./static/img/";
 const songs = [
@@ -789,9 +792,24 @@ nowCover.addEventListener("load", () => { nowCover.style.visibility = "visible";
 
 const shareForm = document.getElementById("shareForm");
 const shareInput = document.getElementById("shareInput");
-shareForm.addEventListener("submit", e => {
+const shareStatus = document.getElementById("shareStatus");
+shareForm.addEventListener("submit", async e => {
   e.preventDefault();
-  shareInput.value = "";
+  const text = shareInput.value.trim();
+  if (!text) return;
+  const sendBtn = shareForm.querySelector(".share-send");
+  sendBtn.disabled = true;
+  shareStatus.textContent = "Posting…";
+  try {
+    await Comments.post(text);
+    shareInput.value = "";
+    shareStatus.textContent = "Thanks! Your comment was posted.";
+  } catch (err) {
+    console.error(err);
+    shareStatus.textContent = err.friendly ? err.message : "Couldn't post your comment. Please try again.";
+  } finally {
+    sendBtn.disabled = false;
+  }
 });
 
 // ---------- random fact (new one on every refresh) ----------
