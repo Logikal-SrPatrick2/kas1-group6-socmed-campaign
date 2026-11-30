@@ -1,5 +1,6 @@
 const Comments = (() => {
-  const base = SUPABASE_URL.replace(/\/$/, "") + "/rest/v1";
+  const base = SUPABASE_URL.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "") + "/rest/v1";
+  console.log("Supabase base:", base);
 
   function headers(extra = {}) {
     const h = { apikey: SUPABASE_KEY, "Content-Type": "application/json", ...extra };
