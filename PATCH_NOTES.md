@@ -230,3 +230,6 @@
 
 ### RELEASE v1.0.1
 - FIXED TYPO "DATIPHAPON" TO "DAPITHAPON"
+
+### RELEASE v1.0.2
+- Updated sources in facts.html
